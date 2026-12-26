@@ -31,10 +31,6 @@ typedef struct Deck {
 extern atomic_bool a_initialized;
 extern atomic_bool a_bgThreadRunning;
 
-float db(vecvalues *vals);
-float mag(double, double);
-float phase_deg(vecvalues *vals);
-
 PyObject *hello(PyObject *, PyObject *);
 PyObject *multiply(PyObject *, PyObject *);
 PyObject *initngSpice(PyObject *, PyObject *);
@@ -42,7 +38,7 @@ PyObject *ngSpiceCirc(PyObject *, PyObject *);
 PyObject *testrun(PyObject *, PyObject *);
 PyObject *print_from_c(PyObject*, PyObject*);
 PyObject *load_netlist(PyObject*, PyObject*);
-PyObject *command(PyObject*, PyObject*);
+PyObject *spice_command(PyObject*, PyObject*);
 
 extern int sendChar(char* msg, int ident, void* userData);
 extern int sendStat(char* msg, int ident, void* userData);
@@ -50,5 +46,9 @@ extern int controlledExit(int status, bool immediate, bool quitexit, int ident, 
 extern int sendData(pvecvaluesall vec, int numstructs, int ident, void* userData);
 extern int sendInitData(pvecinfoall info, int ident, void* userData);
 extern int bgThreadRunning(bool running, int ident, void* userData);
+
+float db(vecvalues *vals);
+float mag(double, double);
+float phase_deg(vecvalues *vals);
 
 #endif // PYTEST_LIBRARY_H
