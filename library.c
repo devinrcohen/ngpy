@@ -1,6 +1,9 @@
 #include <Python.h>
 #include "library.h"
 
+atomic_bool a_initialized = false;
+atomic_bool a_bgThreadRunning = false;
+
 static PyMethodDef methods[] = {
     {"hello", hello, METH_NOARGS,
         "hello($module, /)\n"
@@ -9,8 +12,12 @@ static PyMethodDef methods[] = {
         "Return a greeting."
     },
     {"multiply", multiply, METH_VARARGS, "Multipy two numbers."},
-
-    {"initNgspice", initNgspice, METH_NOARGS, "Initialize ngspice."},
+    {"initngSpice", initngSpice, METH_NOARGS, "Initialize ngspice."},
+    {"ngSpiceCirc", ngSpiceCirc, METH_NOARGS, "Test circuit embedded in library."},
+    {"testrun", testrun, METH_NOARGS, "Run Test DC"},
+    {"print_from_c", print_from_c, METH_VARARGS, "Print string passed from Python."},
+    {"load_netlist", load_netlist, METH_VARARGS, "Load netlist into ngSpice."},
+    {"command", command, METH_VARARGS, "Send command to ngSpice"},
     {NULL, NULL, 0, NULL} /* Sentinel */
 };
 
