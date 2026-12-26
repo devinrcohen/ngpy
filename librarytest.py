@@ -23,5 +23,5 @@ ng.load_netlist(netlist)
 
 print("send command from python")
 #ng.command("set ngbehavior=ps")
-ng.command("ac DEC 2 .1 10000")
+ng.spice_command("ac DEC 2 .1 10000")
 #ng.command("op")
