@@ -3,18 +3,7 @@
 //
 
 #include "library.h"
-
-float db(vecvalues *vals) {
-    return 20*log10(mag(vals->creal, vals->cimag));
-}
-
-float mag(double real, double imag) {
-    return sqrt(real*real+imag*imag);
-}
-
-float phase_deg(vecvalues *vals) {
-    return (180.0/Py_MATH_PI) * atan2(vals->cimag, vals->creal);
-}
+#include "utils.h"
 
 extern int sendChar(char* msg, int ident, void* userData) {
 #ifdef DEBUG_SEND_CHAR
