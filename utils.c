@@ -1,13 +1,13 @@
 //
 // Created by devinrcohen on 12/23/26.
 //
-
+#include <math.h>
 #include "utils.h"
 
 char** split(const char* strin, char delim) {
     int numberOfTokens = 0;
-    // int len = strlen(temp);
     int len = strlen(strin);
+
     // count all instances of delimiter
     for (int i = 0; i < len; i++) {
         if (strin[i] == delim) numberOfTokens++;
