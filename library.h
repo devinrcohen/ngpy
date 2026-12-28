@@ -23,10 +23,13 @@
 #include <threads.h>
 #include <stdio.h>
 
-typedef struct Deck {
+typedef struct NG_StringVector {
     char** list;
     size_t size;
-} Deck;
+} NG_StringVector;
+
+NG_StringVector NG_StringVectorFromList(const char*);
+void NG_DestroyStringVectorList(NG_StringVector*);
 
 extern atomic_bool a_initialized;
 extern atomic_bool a_bgThreadRunning;

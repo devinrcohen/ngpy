@@ -5,6 +5,22 @@
 atomic_bool a_initialized = false;
 atomic_bool a_bgThreadRunning = false;
 
+static NG_StringVector SignalNames;
+static NG_StringVector ParamNames;
+static NG_StringVector Netlist;
+
+NG_StringVector NG_StringVectorFromList(const char* strin) {
+    char **tempList = split(strin, '\n');
+    return (NG_StringVector) {tempList, listLength(tempList)};
+}
+
+void NG_DestroyStringVectorList(NG_StringVector* vec) {
+    if (vec == NULL) return;
+    freeList(vec->list);
+    vec->list = NULL;
+    vec->size = 0;
+}
+
 PyObject *hello(PyObject *self, PyObject *args)
 {
     return PyUnicode_FromString("Hello from C!");
@@ -88,10 +104,10 @@ PyObject *load_netlist(PyObject* self, PyObject* args) {
     if (!PyArg_ParseTuple(args, "s", &netlist))
         return NULL;
     printf("[netlist]\n%s\n", netlist);
-    char** circ = split(netlist, '\n');
+    NG_StringVector circ = NG_StringVectorFromList(netlist);
     ngSpice_Command("set ngbehavior=ps");
-    ngSpice_Circ(circ);
-
+    ngSpice_Circ(circ.list);
+    NG_DestroyStringVectorList(&circ);
     Py_RETURN_NONE;
 }
 
@@ -101,7 +117,7 @@ PyObject *spice_command(PyObject* self, PyObject* args) {
         return NULL;
     printf("[command]\n");
     printf("%s", cmd);
-    ngSpice_Command(stringToLower(cmd));
+    ngSpice_Command(cmd);
     Py_RETURN_NONE;
 }
 
