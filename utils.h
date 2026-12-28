@@ -12,6 +12,6 @@
 
 char** split(const char*, char);
 void freeList(char**);
-char* stringToLower(char*);
+size_t listLength(char**);
 
 #endif //NGPY_UTILS_H

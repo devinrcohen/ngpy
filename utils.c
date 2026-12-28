@@ -33,16 +33,15 @@ char** split(const char* strin, char delim) {
 }
 
 void freeList(char** list) {
+    if (!list) return; // make it possible to pass an empty list to freeList instead of checking outside the function
     for (int i = 0; list[i] != NULL; i++) {
-        free(list[i]);
+        free(list[i]); // free individual line
     }
     free(list);
 }
 
-char* stringToLower(char* strin) {
-    char* temp = strdup(strin);
-    size_t len = strlen(strin);
-    for (size_t i = 0; i < len; i++)
-        temp[i] = tolower(temp[i]);
-    return temp;
+size_t listLength(char** list) {
+    size_t i = 0;
+    while (list[i++]); // increment for every non-empty line
+    return i;
 }
