@@ -120,6 +120,14 @@ PyObject *spice_command(PyObject* self, PyObject* args) {
     printf("[command]\n");
     printf("%s", cmd);
     ngSpice_Command(cmd);
+
+    // print SignalNames
+    printf("[Printing %d vector names from vector list\n", (int) SignalNames.size);
+    for (int i = 0; SignalNames.size; i++) {
+        printf("%s\n", SignalNames.list[i]);
+    }
+    // free stuff
+    NG_DestroyStringVectorList(&SignalNames);
     Py_RETURN_NONE;
 }
 
@@ -142,13 +150,13 @@ static PyMethodDef methods[] = {
 
 static struct PyModuleDef module = {
     PyModuleDef_HEAD_INIT,
-    .m_name = "ngpy",
+    .m_name = "ngpy_core",
     .m_doc = "My first native Python module",
     .m_size = -1,
     .m_methods = methods
 };
 
-PyMODINIT_FUNC PyInit_ngpy(void)
+PyMODINIT_FUNC PyInit_ngpy_core(void)
 {
     return PyModule_Create(&module);
 }
