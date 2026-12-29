@@ -121,13 +121,18 @@ PyObject *spice_command(PyObject* self, PyObject* args) {
     printf("%s", cmd);
     ngSpice_Command(cmd);
 
+    Py_RETURN_NONE;
+}
+
+PyObject *print_signal_names(PyObject* self, PyObject* args) {
     // print SignalNames
-    printf("[Printing %d vector names from vector list\n", (int) SignalNames.size);
-    for (int i = 0; SignalNames.size; i++) {
+    printf("\n[Printing %d vector names from vector list]\n", (int) SignalNames.size);
+    for (int i = 0; SignalNames.list[i]; i++) {
         printf("%s\n", SignalNames.list[i]);
     }
-    // free stuff
+#ifdef PRINT_AND_DESTROY
     NG_DestroyStringVectorList(&SignalNames);
+#endif
     Py_RETURN_NONE;
 }
 
@@ -145,6 +150,7 @@ static PyMethodDef methods[] = {
     {"print_from_c", print_from_c, METH_VARARGS, "Print string passed from Python."},
     {"load_netlist", load_netlist, METH_VARARGS, "Load netlist into ngSpice."},
     {"spice_command", spice_command, METH_VARARGS, "Send command to ngSpice"},
+    {"print_signal_names", print_signal_names, METH_VARARGS, "Print signal names after simulation"},
     {NULL, NULL, 0, NULL} /* Sentinel */
 };
 

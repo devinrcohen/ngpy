@@ -8,6 +8,8 @@
 #define DEBUG_SEND_INIT_DATA
 #define DEBUG_BG_THREAD_RUNNING
 
+#define PRINT_AND_DESTROY
+
 #include <Python.h>
 //#include <numpy/arrayobject.h>
 
@@ -46,6 +48,7 @@ PyObject *testrun(PyObject *, PyObject *);
 PyObject *print_from_c(PyObject*, PyObject*);
 PyObject *load_netlist(PyObject*, PyObject*);
 PyObject *spice_command(PyObject*, PyObject*);
+PyObject *print_signal_names(PyObject*, PyObject*);
 
 extern int sendChar(char* msg, int ident, void* userData);
 extern int sendStat(char* msg, int ident, void* userData);
