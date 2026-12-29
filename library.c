@@ -4,14 +4,18 @@
 
 atomic_bool a_initialized = false;
 atomic_bool a_bgThreadRunning = false;
+NG_StringVector SignalNames;
+NG_StringVector ParamNames;
+NG_StringVector Netlist;
 
-static NG_StringVector SignalNames;
-static NG_StringVector ParamNames;
-static NG_StringVector Netlist;
-
-NG_StringVector NG_StringVectorFromList(const char* strin) {
-    char **tempList = split(strin, '\n');
+NG_StringVector NG_StringVectorFromString(const char* strin, const char delim) {
+    char **tempList = split(strin, delim);
     return (NG_StringVector) {tempList, listLength(tempList)};
+}
+
+NG_StringVector NG_StringVectorFromList(char** list) {
+    size_t size = listLength(list);
+    return (NG_StringVector) {list, size};
 }
 
 void NG_DestroyStringVectorList(NG_StringVector* vec) {
@@ -68,7 +72,6 @@ PyObject *ngSpiceCirc(PyObject *self, PyObject *args) {
     circ[6] = strdup(".END");
     //circ[7] = NULL;
 
-    ngSpice_Command("set ngbehavior=ps");
     ngSpice_Circ(circ);
 
     for (int i = 0; i < 10; i++)
@@ -104,8 +107,7 @@ PyObject *load_netlist(PyObject* self, PyObject* args) {
     if (!PyArg_ParseTuple(args, "s", &netlist))
         return NULL;
     printf("[netlist]\n%s\n", netlist);
-    NG_StringVector circ = NG_StringVectorFromList(netlist);
-    ngSpice_Command("set ngbehavior=ps");
+    NG_StringVector circ = NG_StringVectorFromString(netlist, '\n');
     ngSpice_Circ(circ.list);
     NG_DestroyStringVectorList(&circ);
     Py_RETURN_NONE;

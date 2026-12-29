@@ -28,11 +28,15 @@ typedef struct NG_StringVector {
     size_t size;
 } NG_StringVector;
 
-NG_StringVector NG_StringVectorFromList(const char*);
+NG_StringVector NG_StringVectorFromString(const char*, const char);
+NG_StringVector NG_StringVectorFromList(char**);
 void NG_DestroyStringVectorList(NG_StringVector*);
 
 extern atomic_bool a_initialized;
 extern atomic_bool a_bgThreadRunning;
+extern NG_StringVector SignalNames;
+extern NG_StringVector ParamNames;
+extern NG_StringVector Netlist;
 
 PyObject *hello(PyObject *, PyObject *);
 PyObject *multiply(PyObject *, PyObject *);
