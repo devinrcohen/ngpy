@@ -41,7 +41,8 @@ void freeList(char** list) {
 }
 
 size_t listLength(char** list) {
+    if (!list) return 0;
     size_t i = 0;
-    while (list[i++]); // increment for every non-empty line
+    while (list[i]) i++; // increment for every non-empty line
     return i;
 }
