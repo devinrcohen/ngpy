@@ -30,6 +30,7 @@ extern int controlledExit(int status, bool immediate, bool quitexit, int ident, 
     printf("[CONTROLLED_EXIT_END]\n\n");
 #endif
     /* Controlled Exit Logic Goes Here*/
+    NG_DestroyStringVectorList(&SignalNames);
     a_initialized = false;
     return 0;
 }
@@ -61,13 +62,21 @@ extern int sendData(pvecvaluesall vec, int numstructs, int ident, void* userData
             else strcpy(unit, "");
             printf("%s = %f %s\n", vec->vecsa[i]->name, vec->vecsa[i]->creal, unit);
         }
+#endif
     }
+#ifdef DEBUG_SEND_DATA
     printf("[SEND_DATA_END]\n\n");
 #endif
+
+    // free stuff
+
     return 0;
 }
 
 extern int sendInitData(pvecinfoall info, int ident, void* userData) {
+    const int n = info->veccount;
+    char **signalNamesList = malloc((n+1) * sizeof(char*));
+    signalNamesList[n] = NULL;
 #ifdef DEBUG_SEND_INIT_DATA
     printf("[SEND_INIT_DATA]\n");
     printf("name: %s\n"
@@ -87,7 +96,9 @@ extern int sendInitData(pvecinfoall info, int ident, void* userData) {
         printf("%s, ", info->vecs[i]->vecname);
 #endif
         /* Populate Vector Names logic goes here*/
+        signalNamesList[i] = strdup(info->vecs[i]->vecname);
     }
+    NG_StringVectorFromList(signalNamesList);
 #ifdef DEBUG_SEND_INIT_DATA
     printf("%s\n", info->vecs[info->veccount-1]->vecname);
     printf("[SEND_INIT_DATA_END]\n\n");
