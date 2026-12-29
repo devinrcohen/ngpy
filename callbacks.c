@@ -91,13 +91,15 @@ extern int sendInitData(pvecinfoall info, int ident, void* userData) {
            info->veccount);
     printf("vector names: ");
 #endif
-    for (int i=0; i<info->veccount-1; i++) {
+    for (int i=0; i<info->veccount; i++) {
 #ifdef DEBUG_SEND_INIT_DATA
         printf("%s, ", info->vecs[i]->vecname);
 #endif
         /* Populate Vector Names logic goes here*/
         signalNamesList[i] = strdup(info->vecs[i]->vecname);
     }
+    /* Clear SignalNames vector from previous sims */
+    NG_DestroyStringVectorList(&SignalNames);
     SignalNames = NG_StringVectorFromList(signalNamesList);
 #ifdef DEBUG_SEND_INIT_DATA
     printf("%s\n", info->vecs[info->veccount-1]->vecname);
