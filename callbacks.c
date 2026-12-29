@@ -98,7 +98,7 @@ extern int sendInitData(pvecinfoall info, int ident, void* userData) {
         /* Populate Vector Names logic goes here*/
         signalNamesList[i] = strdup(info->vecs[i]->vecname);
     }
-    NG_StringVectorFromList(signalNamesList);
+    SignalNames = NG_StringVectorFromList(signalNamesList);
 #ifdef DEBUG_SEND_INIT_DATA
     printf("%s\n", info->vecs[info->veccount-1]->vecname);
     printf("[SEND_INIT_DATA_END]\n\n");
