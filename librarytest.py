@@ -21,7 +21,7 @@ print("\n")
 
 print("send command from python")
 print("============================")
-ng.ac(fstart=10.0, fstop=100000.0, spacing="dec", steps=5)
+ng.ac(fstart="10.0", fstop="100k", spacing="dec", steps=5)
 
 print("\nAC signal names from C")
 print("============================")
@@ -29,5 +29,5 @@ ng.print_signal_names()
 
 print("\ntran signal names from C")
 print("============================")
-ng.tran(tstop=0.01, division=0.0001, uic=True)
+ng.tran(tstop="10m", division="10u", uic=True)
 ng.print_signal_names()
