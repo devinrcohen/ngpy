@@ -1,4 +1,4 @@
-import ngpy as ng
+import ngpy_core as ng
 
 print("initngSpice from Python")
 print("============================")
