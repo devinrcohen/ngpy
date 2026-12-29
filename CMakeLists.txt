@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.30)
-project(ngpy C)
+project(ngpy_core C)
 
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
@@ -29,8 +29,13 @@ message(STATUS "NGSPICE library file: ${NGSPICE_LIBRARY_FILE}")
 find_package(Python3 REQUIRED COMPONENTS Interpreter Development.Module)
 #find_package(Python3 REQUIRED COMPONENTS Interpreter Development.Module NumPy)
 
-Python3_add_library(ngpy MODULE WITH_SOABI library.c functions.c callbacks.c utils.c)
-target_link_libraries(ngpy PUBLIC ${NGSPICE_LIBRARY_FILE})
+Python3_add_library(ngpy_core MODULE WITH_SOABI library.c functions.c callbacks.c utils.c)
+set_target_properties(ngpy_core PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+)
+
+target_link_libraries(ngpy_core PUBLIC ${NGSPICE_LIBRARY_FILE})
 #target_link_libraries(ngpy PRIVATE Python3::NumPy)
 
 add_executable(behaviortest main.c
